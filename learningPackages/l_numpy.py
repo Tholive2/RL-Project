@@ -28,4 +28,6 @@ print("Array de deux int64 de 1 : ", x)
 np.sort(a)  #Renvoie l'array trier par ordre croissant
 print("array a de trier : ", np.sort(a))
 
+test = np.array([1,2,3,4,5,6,7,8,9])
 
+print(test[::-1])
