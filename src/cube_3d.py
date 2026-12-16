@@ -14,7 +14,7 @@ class cube_3d:
         self.frame.set_ylim(0, 4)
         self.frame.set_zlim(0, 4)
         self.frame.set_box_aspect((1, 1, 1))
-
+        
         self.creer_polygone()
         self.update_color()
 

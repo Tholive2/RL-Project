@@ -198,7 +198,8 @@ class rubiks:
         print(list_move)
 
 
-    def jouer(self):
+    def jouer(self,cube3d):
+        self.cube3d = cube3d
         print(self)
         while (self.is_cube_solved() == False):
             m = input("Votre move : ")
@@ -208,6 +209,7 @@ class rubiks:
                     prime = (m[1]=="'")
                 self.turn(m[0],prime)
             print(self)
+            self.cube3d.update()
         
 
     def is_face_solved(self,face):
