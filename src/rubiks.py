@@ -7,7 +7,6 @@ class rubiks:
 
         self.cube = np.array([np.full((3, 3), i) for i in range(6)])
         self.colors = ['W', 'R', 'Y', 'O', 'G', 'B']  # White, Red, Yellow, Orange, Green, Blue
-        self.colors = ['G', 'W', 'B', 'Y', 'R', 'O']
         self.solve_cube = np.array([np.full((3, 3), i) for i in range(6)])
         self.moves = {
             'U': self.Up,
@@ -200,7 +199,8 @@ class rubiks:
 
 
     def jouer(self):
-        while (self.is_cube_solved == False):
+        print(self)
+        while (self.is_cube_solved() == False):
             m = input("Votre move : ")
             prime = False
             if (m[0] in self.move_type):
@@ -208,6 +208,7 @@ class rubiks:
                     prime = (m[1]=="'")
                 self.turn(m[0],prime)
             print(self)
+        
 
     def is_face_solved(self,face):
         verif_face = True

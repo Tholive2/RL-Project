@@ -1,14 +1,22 @@
 import src.rubiks as ru
+import src.cube_3d as c3
+import time
+
 
 
 obj = ru.rubiks()
-
-print(obj)
 #obj.scramble()
-print(obj)
-print(obj.is_cube_solved())
+cube3d = c3.cube_3d(obj)
+time.sleep(3)
+#obj.scramble()
+cube3d.update()
 
-r = [False for i in range(6)]
-print(r)
-
+while True:
+    input("Test")
 #obj.jouer()
+    
+#obj.scramble()
+
+
+
+
