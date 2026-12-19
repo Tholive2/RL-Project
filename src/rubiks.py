@@ -16,7 +16,10 @@ class rubiks:
             'F': self.Front,
             'B': self.Back,
         }
-        self.move_type = ['U','D','R','L','F','B','x','y','z']
+        self.scramble_move = []
+        self.move_type = ['F','U','B','D','R','L',"F'","U'","B'","D'","L'","R'"]
+
+        self.render = False
 
     def __str__(self):
         faces = []
@@ -25,12 +28,18 @@ class rubiks:
             faces.append(f"Face {i}:\n{lignes}")
         return "\n\n".join(faces)
 
+    def render_3d(self,do_3d_render):
+        self.render = do_3d_render
+    
+    def give_3d(self,cube3d):
+        self.cube3d = cube3d
+
     # sens : U, D, R, L, F, B, x, y, z
-    def turn(self, sens, prime=False):
-        if sens in ('x', 'y', 'z'):
-            self.axe(sens)
-        elif sens in self.moves:
-            self.moves[sens](prime)
+    def turn(self, sens):
+        if sens[0] in self.moves:
+            self.moves[sens[0]](len(sens)==2)
+        if self.render:
+            self.cube3d.update()
         
     def Up(self, prime):
         n = 3 if prime else 1
@@ -178,39 +187,54 @@ class rubiks:
         self.cube[face][2][1] = arrete[1]
         self.cube[face][1][0] = arrete[2]
 
-    '''
-    def axe(self, sens):
-        if (sens == 'x'):
-            temp = [None,None,None,None]
-    '''
+    def generateur_number(self,seed=0):
+        r = random.Random(seed)
+        return str(r.getrandbits(10000))
 
-    def scramble(self):
-        tab_prime = [False,True]
+    def scramble(self,nb_turn=10,seed=0):
         list_move = []
-        for i in range(10):
-            r1 = random.randint(0, 5)
-            r2 = random.randint(0, 1)
-            self.turn(self.move_type[r1],tab_prime[r2])
-            print(self)
-            print("Le move fait : " + self.move_type[r1] + "Prime : " + ("oui" if tab_prime[r2] else "non") )
-            #time.sleep(15)
-            list_move.append(self.move_type[r1]+("'" if tab_prime[r2] else ""))
+        last_face = ''
+        nb_face_turn = 0
+        i = 0
+        verif = False
+        rng_number = self.generateur_number(seed)
+        for _ in range(nb_turn):
+            verif = False
+
+            while verif==False:
+                i+=2
+                current_r = int(rng_number[i]+rng_number[i+1])%12
+                if self.move_type[current_r][0]==last_face:
+                    if (len(self.move_type[current_r])==1 and nb_face_turn==1) or (len(self.move_type[current_r])==2 and nb_face_turn==-1):
+                        verif = True
+                        nb_face_turn += 1 if (len(self.move_type[current_r])==1) else -1
+
+                else:
+                    last_face = self.move_type[current_r][0]
+                    verif = True
+                    nb_face_turn = 1 if (len(self.move_type[current_r])==1) else -1
+
+            
+            self.turn(self.move_type[current_r])
+        
+            print("Le move fait : " + self.move_type[current_r])
+
+            list_move.append(current_r)
+
         print(list_move)
+        self.scramble_move = list_move
 
 
-    def jouer(self,cube3d):
-        self.cube3d = cube3d
-        print(self)
+    def jouer(self):
         while (self.is_cube_solved() == False):
             m = input("Votre move : ")
-            prime = False
-            if (m[0] in self.move_type):
-                if (len(m)==2):
-                    prime = (m[1]=="'")
-                self.turn(m[0],prime)
-            print(self)
-            self.cube3d.update()
-        
+            if (m in self.move_type):
+                self.turn(m)
+
+
+    def solve_after_scramble(self):
+        for i in range(len(self.scramble_move)):
+            self.turn(self.move_type[(self.scramble_move[len(self.scramble_move)-1-i]+6)%12])
 
     def is_face_solved(self,face):
         verif_face = True

@@ -4,16 +4,19 @@ import time
 
 
 
-obj = ru.rubiks()
-#obj.scramble()
-cube3d = c3.cube_3d(obj)
-time.sleep(3)
-obj.scramble()
-cube3d.update()
+cube = ru.rubiks()
 
-while True:
-    obj.jouer(cube3d)
-    
+#obj.scramble()
+cube3d = c3.cube_3d(cube)
+cube.give_3d(cube3d)
+cube.scramble()
+
+#cube.solve_after_scramble()
+
+cube.jouer()
+
+cube3d.show_final()
+
 #obj.scramble()
 
 

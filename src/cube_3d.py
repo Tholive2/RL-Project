@@ -28,6 +28,9 @@ class cube_3d:
         plt.ion()
         plt.show(block=False)
 
+    def show_final(self):
+        plt.ioff()
+        plt.show()
 
     def creer_polygone(self):
         self.sticker = []
@@ -92,7 +95,6 @@ class cube_3d:
                 self.sticker.append(temp)
 
     def update_color(self):
-        print("update")
         self.sticker_color = []
         for i in range(6):
             for j in range(3):
